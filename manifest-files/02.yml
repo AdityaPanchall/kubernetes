@@ -1,0 +1,13 @@
+#nginx app
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: nginx-pod #name of the pod
+spec:
+  containers:
+   - name: nginx-container
+     image: nginx:latest
+     imagePullPolicy: IfNotPresent
+     ports: 
+      - containerPort: 80
+

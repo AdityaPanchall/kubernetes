@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: apache-standalone
+  namespace: apache-namespace
+  labels:
+    app: apache
+spec:
+  restartPolicy: Always
+  containers:
+    - name: apache-container
+      image: httpd:latest
+      ports:
+        - containerPort: 80

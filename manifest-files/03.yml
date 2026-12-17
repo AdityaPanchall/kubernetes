@@ -1,0 +1,11 @@
+#apache app
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: apache-pod #name of the pod
+spec:
+  containers:
+   - name: apache-container
+     image: httpd:2.4
+     ports: 
+      - containerPort: 80

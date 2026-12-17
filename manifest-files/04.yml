@@ -1,0 +1,28 @@
+#nginx app
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: nginx-sidecar #name of the pod
+spec:
+  containers:
+   - name: nginx-container
+     image: nginx:latest
+     imagePullPolicy: IfNotPresent
+     ports: 
+      - containerPort: 80
+     volumeMounts:
+      - name: shared-logs
+        mountPath: /var/log/nginx
+   
+   - name: log-tailer-container #name of the container2
+     image: busybox
+     command: ["sh", "-c"]
+     args: ["tail -f /var/log/nginx/access.log"]
+     volumeMounts:
+       - name: shared-logs
+         mountPath: /var/log/nginx
+
+  volumes:
+    - name: shared-logs
+      emptyDir: {} #create temporary directory that is shared between the container in pods
+

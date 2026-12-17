@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: init-demo
+spec: 
+ initContainers:
+   - name: init-wait
+     image: busybox
+     command: ['sh', '-c', 'echo "Waiting for 10 seconds..."; sleep 10']
+
+ containers:
+    - name: nginx-container
+      image: nginx
+      ports:
+        - containerPort: 80
+
+
